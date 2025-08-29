@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Semana de Amor - Liz Leydi</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Estilos generales */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    /* Pantalla de inicio (Splash Screen) */
+    .splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .splash-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3rem;
+        color: white;
+        text-align: center;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .splash-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        text-align: center;
+        margin-bottom: 30px;
+        animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    /* Corazón pulsante para la pantalla de inicio */
+    .heart-splash-button {
+        font-size: 80px;
+        cursor: pointer;
+        animation: pulse 1.5s infinite ease-in-out;
+        text-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        transition: transform 0.3s ease-in-out;
+        animation-delay: 0.6s;
+        opacity: 0;
+        animation-fill-mode: both;
+    }
+    .heart-splash-button:hover {
+        transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Loading screen styles */
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        color: white;
+    }
+    .loading-icon {
+        font-size: 60px;
+        animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-10px); }
+    }
+    .progress-bar-container {
+        width: 250px;
+        height: 8px;
+        background-color: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .progress-bar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff6b6b, #ff8e53, #ff6b6b);
+        border-radius: 4px;
+        transition: width 0.1s linear;
+    }
+    .progress-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+    }
+
+    /* Contenido principal de la carta */
+    .card-container {
+        max-width: 420px;
+        margin: 0 auto;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: white;
+        display: none;
+        box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+
+    /* Fondo animado */
+    .animated-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #ffeef8 0%, #f0f9ff 50%, #fef7cd 100%);
+        z-index: 0;
+    }
+
+    /* Corazones flotantes */
+    .floating-hearts {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+    }
+    .floating-heart {
+        position: absolute;
+        font-size: 20px;
+        color: #ff6b9d;
+        opacity: 0.7;
+        animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* Contenido principal */
+    .main-content {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        color: white;
+    }
+    .header-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .header-subtitle {
+        font-size: 1rem;
+        opacity: 0.9;
+        font-weight: 300;
+    }
+
+    /* Contenido */
+    .content {
+        padding: 20px;
+    }
+
+    /* Sección de perfil */
+    .profile-section {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #ffeef8 0%, #f0f9ff 100%);
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    .profile-name {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2rem;
+        color: #be185d;
+        margin-bottom: 10px;
+    }
+    .profile-message {
+        font-size: 0.9rem;
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+    /* Contador de tiempo */
+    .time-counter {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    .counter-title {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        opacity: 0.9;
+    }
+    .counter-display {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    .start-details {
+        margin-top: 15px;
+        font-size: 0.85rem;
+        opacity: 0.8;
+        line-height: 1.5;
+    }
+
+    /* Secciones de fotos */
+    .photo-section {
+        margin-bottom: 30px;
+    }
+    .photo-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.8rem;
+        color: #be185d;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .photo-placeholder {
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #9ca3af;
+        border: 2px dashed #d1d5db;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    .photo-placeholder:hover {
+        transform: scale(1.02);
+    }
+    .photo-placeholder::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+        transform: rotate(45deg);
+        animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    /* Secciones de amor */
+    .love-section {
+        margin-bottom: 25px;
+        padding: 25px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+    }
+    .love-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .love-section-1 {
+        background: linear-gradient(135deg, #ffeef8 0%, #f8e8ff 100%);
+        border-left: 5px solid #be185d;
+    }
+    .love-section-2 {
+        background: linear-gradient(135deg, #fff7ed 0%, #fef3e2 100%);
+        border-left: 5px solid #f59e0b;
+    }
+    .love-section-3 {
+        background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+        border-left: 5px solid #3b82f6;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        font-family: 'Dancing Script', cursive;
+    }
+    .section-icon {
+        margin-right: 10px;
+        font-size: 1.5rem;
+    }
+    .section-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #374151;
+        text-align: justify;
+    }
+
+    /* Reproductor de música */
+    .music-player {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    .music-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    .music-info {
+        flex: 1;
+    }
+    .music-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    .music-artist {
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
+    .play-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+    }
+    .play-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Control de audio flotante */
+    .audio-controls {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 1000;
+        background: linear-gradient(135deg, #ff6b9d, #c44569);
+        color: white;
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+        transition: transform 0.3s ease;
+    }
+    .audio-controls:hover {
+        transform: scale(1.1);
+    }
+
+    /* Footer con fecha especial */
+    .footer {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    .footer-message {
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    .footer-date {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+<!-- Pantalla de inicio (Splash Screen) -->
+<div id="splash-screen" class="splash-screen">
+    <!-- Título y subtítulo iniciales (visibles al inicio) -->
+    <h1 id="splash-title" class="splash-title">💕 Una Semana de Amor 💕</h1>
+    <p id="splash-subtitle" class="splash-subtitle">Para celebrar nuestros primeros 7 días juntos</p>
+    
+    <!-- Corazón clickeable (inicialmente visible) -->
+    <div id="heart-button" class="heart-splash-button">💖</div>
+
+    <!-- Contenedor de carga (inicialmente oculto) -->
+    <div id="loading-container" class="loading-container" style="display: none;">
+        <div class="loading-icon">💌💕</div>
+        <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-text" class="progress-text">0%</div>
+    </div>
+</div>
+
+<!-- Contenido principal de la carta (inicialmente oculto) -->
+<div id="card-content" class="card-container">
+    <!-- Fondo animado -->
+    <div class="animated-background"></div>
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">Nuestra Primera Semana</div>
+            <div class="header-subtitle">20 de Agosto - 27 de Agosto, 2025</div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="content">
+            <!-- Sección de perfil -->
+            <div class="profile-section">
+                <div class="profile-name">Liz Leydi Del Valle Acuña</div>
+                <div class="profile-message">
+                    Hace exactamente una semana que comenzó esta hermosa historia de amor. 
+                    Cada día contigo ha sido un regalo especial que atesoro en mi corazón. 💕
+                </div>
+            </div>
+
+            <!-- Contador de tiempo -->
+            <div class="time-counter">
+                <div class="counter-title">⏰ Tiempo transcurrido desde que empezó todo:</div>
+                <div id="time-display" class="counter-display">7 días de amor</div>
+                <div class="start-details">
+                    📅 Inicio: 20 de Agosto, 2025<br>
+                    🕐 Hora: 4:00 PM<br>
+                    📍 Lugar: Barranco, Lima
+                </div>
+            </div>
+
+            <!-- Audio element para reproducción automática -->
+            <audio id="backgroundMusic" loop autoplay>
+                <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+                <!-- Reemplaza la URL de arriba con tu canción especial -->
+                <!-- <source src="tu-cancion-especial.mp3" type="audio/mpeg"> -->
+            </audio>
+
+            <!-- Sección de fotos -->
+            <div class="photo-section">
+                <div class="photo-title">📸 Nuestros Momentos Especiales</div>
+                <div class="photo-grid">
+                    <div class="photo-placeholder" id="photo1">
+                        📷
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: #6b7280;">
+                            Foto 1
+                        </div>
+                    </div>
+                    <div class="photo-placeholder" id="photo2">
+                        📷
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: #6b7280;">
+                            Foto 2
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: El comienzo -->
+            <div class="love-section love-section-1">
+                <div class="section-header">
+                    <span class="section-icon">🌹</span>
+                    Donde todo comenzó
+                </div>
+                <div class="section-text">
+                    Barranco, Lima. 20 de agosto a las 4 PM. Ese momento en que nuestras miradas se cruzaron 
+                    y supimos que algo especial estaba comenzando. Una semana después, aquí estamos, 
+                    celebrando cada día que hemos compartido juntos.
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: Los primeros días -->
+            <div class="love-section love-section-2">
+                <div class="section-header">
+                    <span class="section-icon">✨</span>
+                    Siete días de magia
+                </div>
+                <div class="section-text">
+                    Cada día de esta semana ha sido único y especial. Desde esa primera sonrisa 
+                    hasta cada mensaje de buenos días, cada momento ha construido esta hermosa 
+                    historia que apenas está comenzando. Liz Leydi, has llenado mis días de alegría.
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: El futuro -->
+            <div class="love-section love-section-3">
+                <div class="section-header">
+                    <span class="section-icon">💫</span>
+                    Lo que está por venir
+                </div>
+                <div class="section-text">
+                    Esta primera semana es solo el comienzo de algo hermoso. Espero que sea la primera 
+                    de muchas más semanas, meses y años juntos. Gracias por hacer que cada día sea 
+                    especial, Liz Leydi Del Valle Acuña.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-message">Con todo mi amor 💕</div>
+            <div class="footer-date">Primera semana: 20-27 de Agosto, 2025</div>
+        </div>
+    </div>
+
+    <!-- Control de audio flotante -->
+    <div class="audio-controls" id="audioToggle">
+        🎵
+    </div>
+</div>
+
+<script>
+    // Variables de audio
+    let isPlaying = false;
+    const audio = document.getElementById('backgroundMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    
+    // Elementos de pantalla
+    const splashScreen = document.getElementById('splash-screen');
+    const cardContent = document.getElementById('card-content');
+    const heartButton = document.getElementById('heart-button');
+    const loadingContainer = document.getElementById('loading-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+
+    // Función para reproducir/pausar música
+    function toggleMusic() {
+        if (isPlaying) {
+            audio.pause();
+            audioToggle.textContent = '🎵';
+            isPlaying = false;
+        } else {
+            audio.play().then(() => {
+                isPlaying = true;
+                audioToggle.textContent = '🔇';
+            }).catch(e => {
+                console.log('Error al reproducir audio:', e);
+            });
+        }
+    }
+
+    // Función para crear corazones flotantes
+    function createFloatingHearts() {
+        const heartsContainer = document.getElementById('hearts');
+        if (!heartsContainer) return;
+        
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💕', '💖', '💗', '💙', '💜'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = '0s';
+            heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+            
+            heartsContainer.appendChild(heart);
+            
+            // Eliminar el corazón después de la animación
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 7000);
+        }, 1500);
+    }
+
+    // Función para actualizar el contador de tiempo
+    function updateTimeCounter() {
+        const startDate = new Date(2025, 7, 20, 16, 0, 0); // 20 de agosto, 2025, 4 PM
+        const now = new Date();
+        const diff = now - startDate;
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        
+        const display = document.getElementById('time-display');
+        if (display) {
+            display.textContent = `${days} días, ${hours} horas y ${minutes} minutos`;
+        }
+    }
+
+    // Función para abrir la carta
+    function openCard() {
+        splashScreen.style.display = 'none';
+        cardContent.style.display = 'block';
+        createFloatingHearts();
+        updateTimeCounter();
+        
+        // Intentar reproducir música automáticamente
+        if (audio) {
+            audio.play().then(() => {
+                isPlaying = true;
+                audioToggle.textContent = '🔇';
+            }).catch(e => {
+                console.log('Autoplay bloqueado por el navegador:', e);
+                // Si el autoplay está bloqueado, mostrar el ícono de play
+                audioToggle.textContent = '🎵';
+            });
+        }
+        
+        // Actualizar el contador cada minuto
+        setInterval(updateTimeCounter, 60000);
+    }
+
+    // Función para iniciar la animación de carga
+    function startLoading() {
+        heartButton.style.display = 'none';
+        loadingContainer.style.display = 'flex';
+
+        let progress = 0;
+        const loadingInterval = setInterval(() => {
+            progress += 3;
+            if (progress > 100) {
+                progress = 100;
+            }
+            progressBar.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+
+            if (progress === 100) {
+                clearInterval(loadingInterval);
+                setTimeout(openCard, 800);
+            }
+        }, 80);
+    }
+
+    // Función para agregar foto mediante URL
+    function addPhoto(photoId, imageUrl) {
+        const photoElement = document.getElementById(photoId);
+        if (photoElement && imageUrl) {
+            photoElement.style.backgroundImage = `url('${imageUrl}')`;
+            photoElement.style.backgroundSize = 'cover';
+            photoElement.style.backgroundPosition = 'center';
+            photoElement.innerHTML = ''; // Remover el icono de placeholder
+        }
+    }
+
+    // Event listeners
+    if (audioToggle) audioToggle.addEventListener('click', toggleMusic);
+    if (heartButton) heartButton.addEventListener('click', startLoading);
+
+    // Configuración inicial cuando se carga la página
+    document.addEventListener('DOMContentLoaded', function() {
+        splashScreen.style.display = 'flex';
+        cardContent.style.display = 'none';
+        
+        // Ejemplo de cómo agregar fotos (descomenta y reemplaza con tus URLs):
+        // addPhoto('photo1', 'https://tu-enlace-imagen-1.jpg');
+        // addPhoto('photo2', 'https://tu-enlace-imagen-2.jpg');
+    });
+
+    // Exponer la función addPhoto globalmente para uso externo
+    window.addPhoto = addPhoto;
+</script>
+</body>
+</html>
